@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-base text-ink font-sans antialiased;
+    /* faint vignette so the near-black has depth */
+    background-image:
+      radial-gradient(80% 50% at 50% -10%, rgba(157, 254, 0, 0.05), transparent 60%),
+      radial-gradient(100% 60% at 100% 0%, rgba(40, 40, 40, 0.4), transparent 50%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(157, 254, 0, 0.25);
+    color: #fff;
+  }
+
+  /* Slim, dark scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2a2a transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #262626;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: #333;
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  /* Frosted dark card used across the dashboard */
+  .card {
+    @apply rounded-xl border border-line bg-surface-card shadow-card;
+  }
+
+  /* Lime icon tile (matches the Figma service tiles) */
+  .icon-tile {
+    @apply grid h-10 w-10 place-items-center rounded-lg border border-line bg-tile-fade text-accent;
+  }
+
+  .dot-grid-bg {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Focusable lime ring */
+  .focus-ring {
+    @apply outline-none ring-offset-0 focus-visible:ring-2 focus-visible:ring-accent/70;
+  }
+}
